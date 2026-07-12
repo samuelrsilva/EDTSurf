@@ -1021,11 +1021,19 @@ void ProteinSurface::outputmesh(
 			tcolor[1]=mycolor[chaincolor[proseq[verts[i].atomid].chainid]][1];
 			tcolor[2]=mycolor[chaincolor[proseq[verts[i].atomid].chainid]][2];
 		}
-		fprintf(file,"%.6f %.6f %.6f %3d %3d %3d\n",
-			verts[i].x/scalefactor-ptran.x,
-			verts[i].y/scalefactor-ptran.y,
-			verts[i].z/scalefactor-ptran.z,
-			tcolor[0], tcolor[1], tcolor[2]);
+		if (format == PLY) {
+			fprintf(file,"%.6f %.6f %.6f %3d %3d %3d\n",
+				verts[i].x/scalefactor-ptran.x,
+				verts[i].y/scalefactor-ptran.y,
+				verts[i].z/scalefactor-ptran.z,
+				tcolor[0], tcolor[1], tcolor[2]);
+		} else {
+			fprintf(file,"%.6f %.6f %.6f %d %d %d\n",
+				verts[i].x/scalefactor-ptran.x,
+				verts[i].y/scalefactor-ptran.y,
+				verts[i].z/scalefactor-ptran.z,
+				tcolor[0], tcolor[1], tcolor[2]);
+		}
 	}
 	for(i=0;i<facenumber;i++) if(flagface[i])
 	{
@@ -1096,8 +1104,13 @@ void ProteinSurface::outputmesh(
 			v3 = vertind[faces[i].b];
 		}
 
-		fprintf(file, "3 %d %d %d %3d %3d %3d\n",
-			v1, v2, v3, tcolor[0], tcolor[1], tcolor[2]);
+		if (format == PLY) {
+			fprintf(file, "3 %d %d %d %3d %3d %3d\n",
+				v1, v2, v3, tcolor[0], tcolor[1], tcolor[2]);
+		} else {
+			fprintf(file, "3 %d %d %d %d %d %d\n",
+				v1, v2, v3, tcolor[0], tcolor[1], tcolor[2]);
+		}
 	}
 
 	fclose(file);
