@@ -983,7 +983,7 @@ void ProteinSurface::outputmesh(
 	}
 	else
 	{
-		fprintf(file, "COFF\n");
+		fprintf(file, "OFF\n");
 		fprintf(file, "%d %d 0\n", realvertnum, realfacenum);
 	}
 
@@ -1028,11 +1028,10 @@ void ProteinSurface::outputmesh(
 				verts[i].z/scalefactor-ptran.z,
 				tcolor[0], tcolor[1], tcolor[2]);
 		} else {
-			fprintf(file,"%.6f %.6f %.6f %d %d %d\n",
+			fprintf(file,"%.6f %.6f %.6f\n",
 				verts[i].x/scalefactor-ptran.x,
 				verts[i].y/scalefactor-ptran.y,
-				verts[i].z/scalefactor-ptran.z,
-				tcolor[0], tcolor[1], tcolor[2]);
+				verts[i].z/scalefactor-ptran.z);
 		}
 	}
 	for(i=0;i<facenumber;i++) if(flagface[i])
@@ -1108,8 +1107,7 @@ void ProteinSurface::outputmesh(
 			fprintf(file, "3 %d %d %d %3d %3d %3d\n",
 				v1, v2, v3, tcolor[0], tcolor[1], tcolor[2]);
 		} else {
-			fprintf(file, "3 %d %d %d %d %d %d\n",
-				v1, v2, v3, tcolor[0], tcolor[1], tcolor[2]);
+			fprintf(file, "3 %d %d %d\n", v1, v2, v3);
 		}
 	}
 
